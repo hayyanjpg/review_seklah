@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DashAdmin - Dashboard Fungsional</title>
+    <style>
+        /* General Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+            background: #F5F6FA;
+            color: #202224;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 240px;
+            background: #FFF;
+            border-right: 0.9px solid #E0E0E0;
+            flex-shrink: 0;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .logo {
+            padding: 24px 66px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        .logo .text-blue {
+            color: #4880FF;
+        }
+        
+        .sidebar-divider {
+            height: 0.6px;
+            background: #E0E0E0;
+            margin: 50px 0;
+        }
+        
+        .sidebar-menu {
+            padding: 0;
+        }
+        
+        .sidebar-item {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px 0 78px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-item:not(.active):hover {
+            background-color: #f0f4ff;
+        }
+
+        .sidebar-item.active {
+            background: #4880FF;
+            color: #FFF;
+            border-radius: 6px;
+            margin: 0 24px 0 0;
+        }
+        
+        .sidebar-item.active::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 9px;
+            height: 50px;
+            background: #4880FF;
+            border-radius: 4px;
+        }
+        
+        .main-content {
+            flex: 1;
+            background: #F5F6FA;
+            overflow-y: auto;
+        }
+        
+        .top-bar {
+            height: 70px;
+            background: #FFF;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            gap: 24px;
+        }
+        
+        .menu-icon {
+            font-size: 22px;
+            opacity: 0.898;
+            cursor: pointer;
+        }
+        
+        .search-container {
+            width: 388px;
+            height: 38px;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            height: 100%;
+            border-radius: 19px;
+            border: 0.6px solid #D5D5D5;
+            background: #F5F6FA;
+            padding: 0 20px 0 45px;
+            font-size: 14px;
+            color: #202224;
+        }
+
+        .search-input::placeholder {
+            opacity: 0.5;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            opacity: 0.5;
+        }
+        
+        .content-area {
+            padding: 40px 50px;
+        }
+
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        
+        .table-container {
+            background: #FFF;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th, .table td {
+            padding: 16px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .table th {
+            background: #F8F9FA;
+            font-weight: 600;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        .table td {
+            border-bottom: 1px solid #F0F0F0;
+        }
+        
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .form-container {
+            background: #FFF;
+            padding: 50px;
+            border-radius: 8px;
+            max-width: 1013px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .form-col {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-field {
+            margin-bottom: 25px;
+        }
+        
+        .form-field label {
+            display: block;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+        
+        .form-field input {
+            width: 100%;
+            height: 37px;
+            border: 1px solid #000;
+            background: #FFF;
+            padding: 0 12px;
+            font-size: 14px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        .btn-edit {
+            background: #00A00D;
+            color: #FFF;
+        }
+        .btn-edit:hover { background: #008a0b; }
+        
+        .btn-delete {
+            background: #FF1A1A;
+            color: #FFF;
+        }
+        .btn-delete:hover { background: #e01717; }
+        
+        .btn-add {
+            background: #4880FF;
+            color: #FFF;
+        }
+        .btn-add:hover { background: #3a6fe0; }
+        
+        .btn-cancel {
+            background: #FF4848;
+            color: #FFF;
+        }
+        .btn-cancel:hover { background: #e03f3f; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 {
+            margin-bottom: 15px;
+        }
+        .modal-content p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100%;
+                z-index: 200;
+                transform: translateX(-240px);
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                width: 100%;
+            }
+            .content-area {
+                padding: 20px;
+            }
+             .search-container {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Konfirmasi Hapus</h3>
+            <p>Apakah Anda yakin ingin menghapus data ini?</p>
+            <div class="btn-group" style="justify-content: center;">
+                <button id="cancel-delete-btn" class="btn btn-cancel" style="background-color: #6c757d;">Batal</button>
+                <button id="confirm-delete-btn" class="btn btn-delete">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div id="sidebar" class="sidebar">
+            <div class="logo">
+                <span class="text-blue">Dash</span>Admin
+            </div>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-menu">
+                <div class="sidebar-item" data-content="dashboard-table">Dashboard</div>
+                <div class="sidebar-item" data-content="lembaga-table">Lembaga</div>
+                <div class="sidebar-item" data-content="penilaian-table">Penilaian</div>
+                <div class="sidebar-divider" style="margin: 50px 0 30px 0;"></div>
+                <div id="logout-btn" class="sidebar-item">Log out</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="top-bar">
+                <div id="menu-toggle" class="menu-icon">☰</div>
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Cari berdasarkan nama lembaga...">
+                    <svg class="search-icon" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.5"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.69356 12.5352C12.4234 11.375 13.6959 8.22157 12.5357 5.49173C11.3756 2.7619 8.22212 1.48941 5.49228 2.64957C2.76244 3.80972 1.48996 6.96318 2.65011 9.69302C3.81027 12.4229 6.96373 13.6953 9.69356 12.5352Z" stroke="black" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.3902 11.3896L15.5556 15.5556" stroke="black" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- Content Dashboard -->
+                <div id="dashboard-table" class="content-section">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>No</th><th>Nama Lembaga</th><th>Nilai</th><th>Ranking</th></tr></thead>
+                            <tbody id="dashboard-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Content Lembaga -->
+                <div id="lembaga-table" class="content-section">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>No</th><th>Nama Lembaga</th><th>Alamat</th><th>Email</th><th>Aksi</th></tr></thead>
+                            <tbody id="lembaga-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group" style="justify-content: flex-start; margin-top: 20px;">
+                        <button id="add-lembaga-btn" class="btn btn-add">Tambah Lembaga</button>
+                    </div>
+                </div>
+
+                <!-- Content Penilaian -->
+                <div id="penilaian-table" class="content-section">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead><tr><th>No</th><th>Nama Lembaga</th><th>Nilai 1</th><th>Nilai 2</th><th>Nilai 3</th><th>Jumlah</th><th>Aksi</th></tr></thead>
+                            <tbody id="penilaian-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Form Tambah/Edit Lembaga -->
+                <div id="lembaga-form" class="content-section">
+                    <div class="form-container">
+                        <h2 id="form-title-lembaga" style="margin-bottom: 30px;"></h2>
+                        <form id="main-form-lembaga">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-field">
+                                        <label>Nama Lembaga</label>
+                                        <input type="text" id="nama-lembaga" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Alamat</label>
+                                        <input type="text" id="alamat-lembaga" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Email</label>
+                                        <input type="email" id="email-lembaga" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" id="cancel-form-lembaga-btn" class="btn btn-cancel">Batal</button>
+                                <button type="submit" id="submit-form-lembaga-btn" class="btn btn-add"></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Form Edit Penilaian -->
+                <div id="penilaian-form" class="content-section">
+                    <div class="form-container">
+                        <h2 id="form-title-penilaian" style="margin-bottom: 20px;">Edit Penilaian</h2>
+                        <h3 id="nama-lembaga-penilaian" style="margin-bottom: 30px; color: #555;"></h3>
+                        <form id="main-form-penilaian">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-field">
+                                        <label>Nilai 1</label>
+                                        <input type="number" id="nilai1-penilaian" required min="0" max="10">
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-field">
+                                        <label>Nilai 2</label>
+                                        <input type="number" id="nilai2-penilaian" required min="0" max="10">
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-field">
+                                        <label>Nilai 3</label>
+                                        <input type="number" id="nilai3-penilaian" required min="0" max="10">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" id="cancel-form-penilaian-btn" class="btn btn-cancel">Batal</button>
+                                <button type="submit" class="btn btn-add">Simpan Nilai</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- STATE MANAGEMENT ---
+            let currentContentId = 'dashboard-table';
+            let editingLembagaId = null;
+            let lembagaToDeleteId = null;
+
+            // --- DATA (SUMBER DATA TUNGGAL) ---
+            let allData = [
+                { id: 1, nama: 'Lembaga A', alamat: 'Jl. Merdeka 1', email: 'info@lembaga-a.com', nilai1: 8, nilai2: 9, nilai3: 10 },
+                { id: 2, nama: 'Lembaga B', alamat: 'Jl. Sudirman 2', email: 'info@lembaga-b.com', nilai1: 7, nilai2: 8, nilai3: 9 },
+                { id: 3, nama: 'Lembaga C', alamat: 'Jl. Pahlawan 3', email: 'info@lembaga-c.com', nilai1: 9, nilai2: 9, nilai3: 8 },
+            ];
+
+            // --- SELECTORS ---
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const searchInput = document.getElementById('search-input');
+            const deleteModal = document.getElementById('delete-confirm-modal');
+            const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+            const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+            
+            const dashboardTableBody = document.getElementById('dashboard-table-body');
+            const lembagaTableBody = document.getElementById('lembaga-table-body');
+            const penilaianTableBody = document.getElementById('penilaian-table-body');
+            
+            const addLembagaBtn = document.getElementById('add-lembaga-btn');
+            const lembagaForm = document.getElementById('main-form-lembaga');
+            const cancelLembagaFormBtn = document.getElementById('cancel-form-lembaga-btn');
+            const formTitleLembaga = document.getElementById('form-title-lembaga');
+            const submitLembagaFormBtn = document.getElementById('submit-form-lembaga-btn');
+            
+            const penilaianForm = document.getElementById('main-form-penilaian');
+            const cancelPenilaianFormBtn = document.getElementById('cancel-form-penilaian-btn');
+            const namaLembagaPenilaian = document.getElementById('nama-lembaga-penilaian');
+
+            // --- UTILITY FUNCTIONS ---
+            function calculateFinalScore(item) {
+                const total = (item.nilai1 || 0) + (item.nilai2 || 0) + (item.nilai3 || 0);
+                return Math.round((total / 3) * 10);
+            }
+
+            // --- RENDER FUNCTIONS ---
+            function renderAllTables(data = allData) {
+                const query = searchInput.value.toLowerCase();
+                const filteredData = data.filter(item => item.nama.toLowerCase().includes(query));
+
+                renderDashboardTable(filteredData);
+                renderLembagaTable(filteredData);
+                renderPenilaianTable(filteredData);
+            }
+
+            function renderDashboardTable(dataToRender) {
+                dashboardTableBody.innerHTML = '';
+
+                const ratedItems = dataToRender.filter(item => item.nilai1 !== null);
+                const unratedItems = dataToRender.filter(item => item.nilai1 === null);
+
+                ratedItems.sort((a, b) => calculateFinalScore(b) - calculateFinalScore(a));
+
+                let rowCounter = 0;
+
+                ratedItems.forEach(item => {
+                    rowCounter++;
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${rowCounter}</td>
+                        <td>${item.nama}</td>
+                        <td>${calculateFinalScore(item)}</td>
+                        <td>${rowCounter}</td>
+                    `;
+                    dashboardTableBody.appendChild(row);
+                });
+
+                unratedItems.forEach(item => {
+                    rowCounter++;
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${rowCounter}</td>
+                        <td>${item.nama}</td>
+                        <td><span style="color: #888; font-style: italic;">( lembaga belum dinilai )</span></td>
+                        <td>-</td>
+                    `;
+                    dashboardTableBody.appendChild(row);
+                });
+            }
+
+            function renderLembagaTable(dataToRender) {
+                lembagaTableBody.innerHTML = '';
+                dataToRender.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${item.nama}</td>
+                        <td>${item.alamat}</td>
+                        <td>${item.email}</td>
+                        <td>
+                            <div class="btn-group" style="justify-content: flex-start; margin-top: 0;">
+                                <button class="btn btn-edit" data-id="${item.id}">Edit</button>
+                                <button class="btn btn-delete" data-id="${item.id}">Delete</button>
+                            </div>
+                        </td>
+                    `;
+                    lembagaTableBody.appendChild(row);
+                });
+            }
+
+            function renderPenilaianTable(dataToRender) {
+                penilaianTableBody.innerHTML = '';
+                dataToRender.forEach((item, index) => {
+                    const n1 = item.nilai1 === null ? '-' : item.nilai1;
+                    const n2 = item.nilai2 === null ? '-' : item.nilai2;
+                    const n3 = item.nilai3 === null ? '-' : item.nilai3;
+                    const totalNilai = item.nilai1 === null ? '-' : (item.nilai1 || 0) + (item.nilai2 || 0) + (item.nilai3 || 0);
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${item.nama}</td>
+                        <td>${n1}</td>
+                        <td>${n2}</td>
+                        <td>${n3}</td>
+                        <td>${totalNilai}</td>
+                        <td><button class="btn btn-edit edit-nilai-btn" data-id="${item.id}">Edit Nilai</button></td>
+                    `;
+                    penilaianTableBody.appendChild(row);
+                });
+            }
+
+            // --- NAVIGATION ---
+            function showContent(contentId) {
+                currentContentId = contentId;
+                contentSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(contentId)?.classList.add('active');
+
+                sidebarItems.forEach(item => {
+                    const itemContent = item.dataset.content;
+                    if (itemContent && contentId.startsWith(itemContent.split('-')[0])) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                searchInput.value = '';
+                renderAllTables(allData);
+            }
+
+            // --- FORM HANDLING ---
+            function showLembagaForm(mode = 'add', data = null) {
+                lembagaForm.reset();
+                editingLembagaId = null;
+
+                if (mode === 'edit' && data) {
+                    formTitleLembaga.textContent = 'Edit Data Lembaga';
+                    submitLembagaFormBtn.textContent = 'Simpan';
+                    document.getElementById('nama-lembaga').value = data.nama;
+                    document.getElementById('alamat-lembaga').value = data.alamat;
+                    document.getElementById('email-lembaga').value = data.email;
+                    editingLembagaId = data.id;
+                } else {
+                    formTitleLembaga.textContent = 'Tambah Lembaga Baru';
+                    submitLembagaFormBtn.textContent = 'Tambah';
+                }
+                showContent('lembaga-form');
+            }
+            
+            function showPenilaianForm(data) {
+                penilaianForm.reset();
+                editingLembagaId = data.id;
+                namaLembagaPenilaian.textContent = data.nama;
+                document.getElementById('nilai1-penilaian').value = data.nilai1 === null ? '' : data.nilai1;
+                document.getElementById('nilai2-penilaian').value = data.nilai2 === null ? '' : data.nilai2;
+                document.getElementById('nilai3-penilaian').value = data.nilai3 === null ? '' : data.nilai3;
+                showContent('penilaian-form');
+            }
+
+            function handleLembagaFormSubmit(event) {
+                event.preventDefault();
+                const nama = document.getElementById('nama-lembaga').value;
+                const alamat = document.getElementById('alamat-lembaga').value;
+                const email = document.getElementById('email-lembaga').value;
+
+                if (editingLembagaId) {
+                    const index = allData.findIndex(item => item.id === editingLembagaId);
+                    if (index > -1) {
+                        allData[index] = { ...allData[index], nama, alamat, email };
+                    }
+                } else {
+                    const newLembaga = { id: Date.now(), nama, alamat, email, nilai1: null, nilai2: null, nilai3: null };
+                    allData.push(newLembaga);
+                }
+                
+                showContent('lembaga-table');
+            }
+
+            function handlePenilaianFormSubmit(event) {
+                event.preventDefault();
+                let nilai1 = parseInt(document.getElementById('nilai1-penilaian').value, 10);
+                let nilai2 = parseInt(document.getElementById('nilai2-penilaian').value, 10);
+                let nilai3 = parseInt(document.getElementById('nilai3-penilaian').value, 10);
+                
+                if (isNaN(nilai1)) nilai1 = 0;
+                if (isNaN(nilai2)) nilai2 = 0;
+                if (isNaN(nilai3)) nilai3 = 0;
+
+                const index = allData.findIndex(item => item.id === editingLembagaId);
+                if (index > -1) {
+                    allData[index] = { ...allData[index], nilai1, nilai2, nilai3 };
+                }
+                showContent('penilaian-table');
+            }
+            
+            // --- MODAL & DELETE HANDLING ---
+            function openDeleteModal(id) {
+                lembagaToDeleteId = id;
+                deleteModal.style.display = 'flex';
+            }
+
+            function closeDeleteModal() {
+                deleteModal.style.display = 'none';
+                lembagaToDeleteId = null;
+            }
+
+            function confirmDelete() {
+                if (lembagaToDeleteId) {
+                    allData = allData.filter(item => item.id !== lembagaToDeleteId);
+                    renderAllTables();
+                }
+                closeDeleteModal();
+            }
+
+            // --- EVENT LISTENERS ---
+            sidebarItems.forEach(item => {
+                if(item.dataset.content) {
+                    item.addEventListener('click', () => showContent(item.dataset.content));
+                }
+            });
+            menuToggle.addEventListener('click', () => sidebar.classList.toggle('show'));
+            searchInput.addEventListener('input', () => renderAllTables());
+
+            addLembagaBtn.addEventListener('click', () => showLembagaForm('add'));
+            cancelLembagaFormBtn.addEventListener('click', () => showContent('lembaga-table'));
+            lembagaForm.addEventListener('submit', handleLembagaFormSubmit);
+            lembagaTableBody.addEventListener('click', function(event){
+                const editButton = event.target.closest('.btn-edit');
+                const deleteButton = event.target.closest('.btn-delete');
+
+                if (editButton) {
+                    const dataToEdit = allData.find(item => item.id === parseInt(editButton.dataset.id));
+                    if (dataToEdit) showLembagaForm('edit', dataToEdit);
+                }
+                if (deleteButton) {
+                    openDeleteModal(parseInt(deleteButton.dataset.id));
+                }
+            });
+
+            cancelPenilaianFormBtn.addEventListener('click', () => showContent('penilaian-table'));
+            penilaianForm.addEventListener('submit', handlePenilaianFormSubmit);
+            penilaianTableBody.addEventListener('click', function(event) {
+                const editNilaiButton = event.target.closest('.edit-nilai-btn');
+                if (editNilaiButton) {
+                    const dataToEdit = allData.find(item => item.id === parseInt(editNilaiButton.dataset.id));
+                    if (dataToEdit) showPenilaianForm(dataToEdit);
+                }
+            });
+
+            cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+            confirmDeleteBtn.addEventListener('click', confirmDelete);
+            deleteModal.addEventListener('click', e => { if (e.target === deleteModal) closeDeleteModal(); });
+            
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                // Arahkan pengguna kembali ke halaman login
+                window.location.href = '../login.html';
+            });
+
+            // --- INITIALIZATION ---
+            showContent(currentContentId);
+        });
+    </script>
+</body>
+</html>
+

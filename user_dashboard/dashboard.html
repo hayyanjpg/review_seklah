@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Publik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+            background-color: #FFF;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            width: 1440px;
+            height: 1070px;
+            position: relative;
+            background-color: #FFF;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 1070px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: #FFF;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            width: 129px;
+            height: 27px;
+            padding-right: 8px;
+            align-items: center;
+            position: absolute;
+            left: 66px;
+            top: 24px;
+        }
+
+        .logo-text {
+            width: 121px;
+            color: #000;
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 27px;
+            font: 800 20px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+        }
+
+        .logo-dash {
+            color: #4880FF;
+        }
+
+        .logo-publik {
+            color: #000;
+        }
+
+        .sidebar-item {
+            display: flex;
+            width: 240px;
+            height: 50px;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            top: 81px;
+        }
+
+        .sidebar-item-content {
+            width: 240px;
+            height: 50px;
+            position: relative;
+        }
+
+        .sidebar-item-bg {
+            width: 192px;
+            height: 50px;
+            border-radius: 6px;
+            position: absolute;
+            left: 24px;
+            top: 0;
+            background-color: #4880FF;
+        }
+
+        .sidebar-item-accent {
+            width: 9px;
+            height: 50px;
+            border-radius: 4px;
+            position: absolute;
+            left: -5px;
+            top: 0;
+            background-color: #4880FF;
+        }
+
+        .sidebar-item-text {
+            color: #FFF;
+            letter-spacing: 0.3px;
+            position: absolute;
+            left: 78px;
+            top: 16px;
+            width: 73px;
+            height: 19px;
+            font: 600 14px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+        }
+
+        .sidebar-divider {
+            width: 240px;
+            height: 1px;
+            stroke-width: 0.6px;
+            stroke: #E0E0E0;
+            position: absolute;
+            left: 0;
+            top: 862px;
+        }
+
+        .main-separator {
+            width: 1px;
+            height: 1070px;
+            position: absolute;
+            left: 240px;
+            top: 0;
+            background-color: #E0E0E0;
+        }
+
+        .top-bar {
+            display: flex;
+            width: 1201px;
+            height: 70px;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            left: 240px;
+            top: 0;
+        }
+
+        .top-bar-content {
+            width: 1201px;
+            height: 70px;
+            position: relative;
+            background-color: #FFF;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .search-container {
+            width: 388px;
+            height: 38px;
+            position: absolute;
+            left: 78px;
+            top: 16px;
+        }
+
+        .search-bg {
+            width: 388px;
+            height: 38px;
+            border-radius: 19px;
+            border: 1px solid #E5E7EB;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: #F8F9FA;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-container:hover .search-bg {
+            border-color: #D1D5DB;
+        }
+
+        .search-container:focus-within .search-bg {
+            border-color: #4880FF;
+            box-shadow: 0 0 0 3px rgba(72, 128, 255, 0.1);
+        }
+
+        .search-icon {
+            width: 15px;
+            height: 15px;
+            opacity: 0.5;
+            position: absolute;
+            left: 17px;
+            top: 11px;
+        }
+
+        .search-text {
+            color: #202224;
+            text-align: center;
+            opacity: 0.5;
+            position: absolute;
+            left: 45px;
+            top: 10px;
+            width: 43px;
+            height: 19px;
+            font: 400 14px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+        }
+
+        .main-content {
+            display: flex;
+            width: 1202px;
+            height: 1070px;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            left: 206px;
+            top: 16px;
+        }
+
+        .main-bg {
+            width: 1202px;
+            height: 1070px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: #F8F9FA;
+        }
+
+        .content-card {
+            position: absolute;
+            left: 87px;
+            top: 115px;
+            width: 1067px;
+            height: 917px;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04),
+                        0 2px 12px rgba(0, 0, 0, 0.03),
+                        0 1px 6px rgba(0, 0, 0, 0.02);
+            background-color: #FFF;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .content-header {
+            width: 100%;
+            height: 60px;
+            border-bottom: 1px solid #E9ECEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px 16px 0 0;
+            background-color: #FFF;
+        }
+
+        .content-title {
+            color: #1F2937;
+            text-align: center;
+            font: 600 18px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        .table-container {
+            width: 100%;
+            height: calc(100% - 60px);
+        }
+
+        .table-header {
+            display: flex;
+            width: 100%;
+            height: 40px;
+            border-bottom: 1px solid #E5E7EB;
+            background-color: #FAFBFC;
+        }
+
+        .table-header-cell {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font: 500 12px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+            justify-content: center;
+        }
+
+        .table-header-cell:first-child {
+            width: 80px;
+        }
+
+        .table-header-cell:nth-child(2) {
+            flex: 1;
+        }
+
+        .table-header-cell:last-child {
+            width: 400px;
+        }
+
+        .table-subheader {
+            display: flex;
+            width: 100%;
+            height: 56px;
+            border-bottom: 1px solid #E5E7EB;
+            background-color: #FFF;
+        }
+
+        .table-subheader-cell {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            color: #111827;
+            font: 600 14px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+        }
+
+        .table-row {
+            display: flex;
+            width: 100%;
+            height: 56px;
+            border-bottom: 1px solid #F1F3F4;
+            transition: background-color 0.15s ease;
+        }
+
+        .table-row:hover {
+            background-color: #FAFBFC;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-cell {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            color: #374151;
+            font: 400 14px 'Nunito Sans', -apple-system, Roboto, Helvetica, sans-serif;
+        }
+
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 32px;
+        }
+
+        .rating-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: #4880FF;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star {
+            width: 20px;
+            height: 20px;
+            position: relative;
+        }
+
+        .star-filled {
+            color: #FFD700;
+        }
+
+        .star-empty {
+            color: #E5E7EB;
+        }
+
+        .star svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        @media (max-width: 991px) {
+            .dashboard-container {
+                width: 100%;
+                max-width: 1024px;
+            }
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-separator {
+                left: 200px;
+            }
+
+            .top-bar {
+                left: 200px;
+                width: calc(100% - 200px);
+            }
+
+            .top-bar-content {
+                width: 100%;
+            }
+
+            .main-content {
+                left: 200px;
+                width: calc(100% - 200px);
+            }
+
+            .main-bg {
+                width: 100%;
+            }
+
+            .content-card {
+                left: 20px;
+                width: calc(100% - 40px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                width: 100vw;
+                height: 100vh;
+                overflow-x: hidden;
+            }
+
+            .sidebar {
+                width: 200px;
+                transform: translateX(-140px);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+
+            .sidebar:hover {
+                transform: translateX(0);
+            }
+
+            .main-separator {
+                left: 60px;
+            }
+
+            .top-bar {
+                left: 60px;
+                width: calc(100% - 60px);
+                padding: 0 10px;
+            }
+
+            .search-container {
+                width: calc(100% - 40px);
+                left: 20px;
+                max-width: 300px;
+            }
+
+            .search-bg {
+                width: 100%;
+            }
+
+            .main-content {
+                left: 60px;
+                width: calc(100% - 60px);
+            }
+
+            .content-card {
+                left: 10px;
+                width: calc(100% - 20px);
+                margin-top: 80px;
+                height: calc(100vh - 120px);
+            }
+
+            .table-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-header, .table-subheader, .table-row {
+                min-width: 600px;
+            }
+
+            .table-header-cell:first-child {
+                width: 60px;
+                min-width: 60px;
+            }
+
+            .table-header-cell:nth-child(2) {
+                min-width: 200px;
+            }
+
+            .table-header-cell:last-child {
+                min-width: 300px;
+            }
+
+            .table-cell {
+                font-size: 13px;
+                padding: 0 12px;
+            }
+
+            .content-title {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sidebar {
+                width: 60px;
+                transform: none;
+                z-index: auto;
+                box-shadow: none;
+            }
+
+            .sidebar:hover {
+                transform: none;
+            }
+
+            .logo-container {
+                display: none;
+            }
+
+            .sidebar-item-bg {
+                width: 40px;
+                left: 10px;
+            }
+
+            .sidebar-item-text {
+                display: none;
+            }
+
+            .main-separator {
+                left: 60px;
+            }
+
+            .top-bar {
+                left: 60px;
+                width: calc(100% - 60px);
+                height: 60px;
+            }
+
+            .top-bar-content {
+                height: 60px;
+            }
+
+            .search-container {
+                width: calc(100% - 30px);
+                left: 15px;
+                top: 11px;
+                height: 34px;
+            }
+
+            .search-bg {
+                width: 100%;
+                height: 34px;
+                border-radius: 17px;
+            }
+
+            .search-icon {
+                top: 9px;
+                left: 12px;
+                width: 14px;
+                height: 14px;
+            }
+
+            .search-text {
+                top: 8px;
+                left: 35px;
+                font-size: 13px;
+            }
+
+            .main-content {
+                left: 60px;
+                width: calc(100% - 60px);
+            }
+
+            .main-bg {
+                width: 100%;
+            }
+
+            .content-card {
+                left: 5px;
+                width: calc(100% - 10px);
+                margin-top: 70px;
+                height: calc(100vh - 80px);
+                border-radius: 6px;
+            }
+
+            .content-header {
+                height: 50px;
+                border-bottom: 1px solid #333;
+            }
+
+            .content-title {
+                font-size: 15px;
+            }
+
+            .table-container {
+                height: calc(100% - 50px);
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-header {
+                height: 36px;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background-color: #F9FAFB;
+            }
+
+            .table-subheader {
+                height: 44px;
+                position: sticky;
+                top: 36px;
+                z-index: 9;
+                background-color: #FFF;
+            }
+
+            .table-row {
+                height: 60px;
+                min-height: 60px;
+            }
+
+            .table-header, .table-subheader, .table-row {
+                min-width: 100%;
+                display: flex;
+                flex-wrap: nowrap;
+            }
+
+            .table-header-cell, .table-subheader-cell, .table-cell {
+                font-size: 12px;
+                padding: 0 8px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .table-header-cell:first-child, .table-subheader-cell:first-child, .table-cell:first-child {
+                width: 50px;
+                min-width: 50px;
+                flex-shrink: 0;
+            }
+
+            .table-header-cell:nth-child(2), .table-subheader-cell:nth-child(2), .table-cell:nth-child(2) {
+                width: 120px;
+                min-width: 120px;
+                flex-shrink: 0;
+            }
+
+            .table-header-cell:last-child, .table-subheader-cell:last-child, .table-cell:last-child {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            .rating-container {
+                flex-direction: row;
+                gap: 8px;
+                align-items: center;
+                padding-left: 8px;
+                flex-wrap: wrap;
+            }
+
+            .rating-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+                flex-shrink: 0;
+            }
+
+            .star-rating {
+                gap: 2px;
+                flex-wrap: nowrap;
+            }
+
+            .star {
+                width: 14px;
+                height: 14px;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-card {
+                left: 2px;
+                width: calc(100% - 4px);
+                margin-top: 65px;
+                height: calc(100vh - 70px);
+                border-radius: 4px;
+            }
+
+            .top-bar {
+                height: 55px;
+            }
+
+            .top-bar-content {
+                height: 55px;
+            }
+
+            .search-container {
+                height: 30px;
+                top: 12px;
+            }
+
+            .search-bg {
+                height: 30px;
+                border-radius: 15px;
+            }
+
+            .search-icon {
+                top: 7px;
+                width: 12px;
+                height: 12px;
+            }
+
+            .search-text {
+                top: 6px;
+                font-size: 12px;
+            }
+
+            .content-header {
+                height: 45px;
+            }
+
+            .content-title {
+                font-size: 14px;
+            }
+
+            .table-container {
+                height: calc(100% - 45px);
+            }
+
+            .table-header {
+                height: 32px;
+            }
+
+            .table-subheader {
+                height: 40px;
+                top: 32px;
+            }
+
+            .table-row {
+                height: auto;
+                min-height: 50px;
+                padding: 8px 0;
+                flex-direction: column;
+                align-items: stretch;
+                border-bottom: 2px solid #E5E7EB;
+            }
+
+            .table-row .table-cell {
+                width: 100%;
+                padding: 4px 12px;
+                border-bottom: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .table-row .table-cell:before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #6B7280;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-size: 10px;
+                margin-right: 10px;
+                min-width: 60px;
+            }
+
+            .table-header, .table-subheader {
+                display: none;
+            }
+
+            .rating-container {
+                gap: 6px;
+                padding-left: 0;
+                justify-content: flex-end;
+                flex: 1;
+            }
+
+            .rating-badge {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+            }
+
+            .star {
+                width: 12px;
+                height: 12px;
+            }
+
+            .star-rating {
+                gap: 1px;
+            }
+        }
+
+        /* Alternative card-style layout for very small screens */
+        @media (max-width: 360px) {
+            .table-row {
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin: 8px;
+                padding: 12px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                border: none;
+            }
+
+            .table-row .table-cell {
+                padding: 6px 0;
+                border-bottom: 1px solid #e9ecef;
+            }
+
+            .table-row .table-cell:last-child {
+                border-bottom: none;
+            }
+
+            .content-card {
+                background: #f5f6fa;
+            }
+
+            .table-container {
+                padding: 0 4px;
+            }
+        }
+
+        /* Hamburger menu */
+        .hamburger-menu {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            background: #4880FF;
+            border-radius: 4px;
+            padding: 6px;
+        }
+
+        .hamburger-line {
+            width: 18px;
+            height: 2px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 1px;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .sidebar.show {
+            transform: translateX(0) !important;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* Mobile scroll improvements */
+        .table-container::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* Touch improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .sidebar-item {
+                min-height: 48px;
+                height: 48px;
+            }
+
+            .table-row {
+                min-height: 48px;
+            }
+
+            .search-container {
+                min-height: 44px;
+            }
+
+            .search-bg {
+                min-height: 44px;
+            }
+
+            .rating-badge {
+                min-width: 32px;
+                min-height: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .top-bar {
+                left: 0;
+                width: 100%;
+                padding-left: 60px;
+            }
+
+            .main-content {
+                left: 0;
+                width: 100%;
+            }
+
+            .main-separator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Hamburger Menu -->
+        <div class="hamburger-menu" onclick="toggleSidebar()">
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+        </div>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-container">
+                <div class="logo-text">
+                    <span class="logo-dash">Dash</span><span class="logo-publik">Publik</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-item">
+                <div class="sidebar-item-content">
+                    <div class="sidebar-item-bg"></div>
+                    <div class="sidebar-item-accent"></div>
+                    <div class="sidebar-item-text">Dashboard</div>
+                </div>
+            </div>
+            
+            <svg class="sidebar-divider" viewBox="0 0 240 1" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.5 0.5H239.5" stroke="#E0E0E0" stroke-width="0.6" stroke-linecap="square"/>
+            </svg>
+        </div>
+
+        <!-- Main separator -->
+        <div class="main-separator"></div>
+
+        <!-- Top bar -->
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <div class="search-container">
+                    <div class="search-bg"></div>
+                    <svg class="search-icon" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g opacity="0.5">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.69356 12.5352C12.4234 11.375 13.6959 8.22157 12.5357 5.49173C11.3756 2.7619 8.22212 1.48941 5.49228 2.64957C2.76244 3.80972 1.48996 6.96318 2.65011 9.69302C3.81027 12.4229 6.96373 13.6953 9.69356 12.5352Z" stroke="black" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11.3902 11.3896L15.5556 15.5556" stroke="black" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                    <div class="search-text">Search</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <div class="main-bg"></div>
+            <div class="content-card">
+                <div class="content-header">
+                    <div class="content-title">Title</div>
+                </div>
+                
+                <div class="table-container">
+                    <!-- Table header -->
+                    <div class="table-header">
+                        <div class="table-header-cell">A</div>
+                        <div class="table-header-cell">B</div>
+                        <div class="table-header-cell">C</div>
+                    </div>
+                    
+                    <!-- Table subheader -->
+                    <div class="table-subheader">
+                        <div class="table-subheader-cell">No</div>
+                        <div class="table-subheader-cell">Nama Lembaga</div>
+                        <div class="table-subheader-cell">Rating</div>
+                    </div>
+                    
+                    <!-- Table rows -->
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">1</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">2</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">3</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">4</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">5</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">6</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating">
+                            <div class="rating-container">
+                                <div class="rating-badge">A</div>
+                                <div class="star-rating">
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-filled">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="star star-empty">
+                                        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty rows -->
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">7</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">8</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">9</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">10</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">11</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">12</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell" data-label="No">13</div>
+                        <div class="table-cell" data-label="Nama"></div>
+                        <div class="table-cell" data-label="Rating"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const hamburger = document.querySelector('.hamburger-menu');
+            const overlay = document.querySelector('.sidebar-overlay');
+
+            if (window.innerWidth <= 768 &&
+                sidebar.classList.contains('show') &&
+                !sidebar.contains(event.target) &&
+                !hamburger.contains(event.target)) {
+
+                sidebar.classList.remove('show');
+                overlay.classList.remove('show');
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('show');
+                overlay.classList.remove('show');
+            }
+        });
+
+        // Prevent body scroll when sidebar is open on mobile
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    const sidebar = document.querySelector('.sidebar');
+                    const body = document.body;
+
+                    if (window.innerWidth <= 768) {
+                        if (sidebar.classList.contains('show')) {
+                            body.style.overflow = 'hidden';
+                        } else {
+                            body.style.overflow = '';
+                        }
+                    }
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.sidebar'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    </script>
+</body>
+</html>
